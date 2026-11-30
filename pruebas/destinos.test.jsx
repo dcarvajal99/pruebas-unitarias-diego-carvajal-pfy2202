@@ -1,6 +1,6 @@
 // Casos D: la página de destinos (paginas/Destinos.jsx) con React Testing Library. Los datos los
 // entrega la API REST simulada por MSW. Ver pruebas/matriz-de-casos.md.
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { cambiarRetardoBase, cambiarSimulacion } from '../src/mocks/simulacion.js';
 import { dibujarSitio } from './sitio.jsx';
 
@@ -51,7 +51,7 @@ describe('Página de destinos', () => {
         expect(aviso).toHaveTextContent('El servidor tuvo un problema');
         expect(aviso).toHaveTextContent('(500)');
 
-        cambiarSimulacion('normal');
+        act(() => cambiarSimulacion('normal')); // El panel de pruebas está dibujado y se actualiza
         await usuario.click(within(aviso).getByRole('button', { name: 'Reintentar' }));
         expect(tarjetas(await listaDeDestinos())).toHaveLength(9);
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();

@@ -6,6 +6,10 @@ import { reiniciarDatos } from '../src/mocks/datos.js';
 import { cambiarRetardoBase, cambiarSimulacion } from '../src/mocks/simulacion.js';
 import { servidor } from './servidor.js';
 
+// jsdom no implementa el desplazamiento de la ventana (la plantilla vuelve arriba al cambiar de
+// página): se reemplaza por una función simulada.
+window.scrollTo = jest.fn();
+
 // Una petición que ningún handler atiende es un error: así ninguna prueba llega a la red real.
 beforeAll(() => servidor.listen({ onUnhandledRequest: 'error' }));
 afterAll(() => servidor.close());
